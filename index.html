@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memorias ❤️</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%9090%22>❤️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sour+Gummy&family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
+<style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fff5f8 0%, #ffe8f1 25%, #ffd6ea 50%, #ffc4dd 75%, #ffb3d1 100%);
+            --carousel-bg-gradient: linear-gradient(135deg, #3d013b 0%, #5f2d57 50%, #6e0259 100%);
+            --primary-pink: #e91e63;
+            --secondary-pink: #f48fb1;
+            --light-pink: #fce4ec;
+            --dark-pink: #ad1457;
+            --white: #ffffff;
+            --shadow-light: rgba(233, 30, 99, 0.15);
+            --shadow-medium: rgba(233, 30, 99, 0.2);
+            --shadow-strong: rgba(233, 30, 99, 0.4);
+            /* MODIFICADO: Sombra de texto principal a rosa brillante */
+            --text-shadow: 3px 3px 8px rgba(233, 30, 99, 0.5);
+        }
+        
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            user-select: none; /* Bloquear selección en toda la página */
+            -webkit-user-select: none; /* Para navegadores basados en WebKit */
+            -moz-user-select: none; /* Para Firefox */
+            -ms-user-select: none; /* Para Internet Explorer/Edge */
+        }
+        
+        html, body {
+            width: 100%; 
+            height: 100%; 
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        #lock-screen {
+            width: 100%; 
+            height: 100%; 
+            position: relative;
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientFlow 15s ease infinite;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        /* MODIFICADO: Animación para manejar múltiples fondos */
+        @keyframes gradientFlow {
+            0% { background-position: center, 0% 50%; }
+            25% { background-position: center, 100% 50%; }
+            50% { background-position: center, 100% 100%; }
+            75% { background-position: center, 0% 100%; }
+            100% { background-position: center, 0% 50%; }
+        }
+        
+        .title-container {
+            position: absolute;
+            top: 10%;
+            text-align: center;
+            z-index: 3;
+        }
+        
+        .title-container h1 {
+            font-family: 'Sour Gummy', cursive;
+            font-size: 2.3rem;
+            color: var(--primary-pink);
+            text-shadow: var(--text-shadow); /* Sombra rosa aplicada */
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .title-container p {
+            font-family: 'Sour Gummy', cursive;
+            font-size: 1.2rem;
+            color: var(--dark-pink);
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+        
+        .password-hint {
+            position: absolute;
+            /* MODIFICADO: Posición más abajo y z-index añadido */
+            bottom: 5%;
+            z-index: 2; 
+            font-family: 'Sour Gummy', cursive;
+            font-size: 1.2rem;
+            color: var(--dark-pink);
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+            text-align: center;
+        }
+        
+        #lock-image {
+            width: 80%; 
+            max-width: 400px;
+            height: auto;
+            z-index: 1; 
+            pointer-events: none;
+            /* SOMBRA MODIFICADA: Más intensa y extendida */
+            filter: drop-shadow(0 12px 24px rgba(233, 30, 99, 0.45));
+        }
+        
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.02); }
+        }
+        
+        .password-container {
+            position: absolute; 
+            bottom: 30%; 
+            display: flex; 
+            justify-content: center; 
+            gap: 8px; 
+            z-index: 2;
+            padding: 0;
+            background: none;
+            border: none;
+            box-shadow: none;
+            backdrop-filter: none;
+            transform: scale(1.3);
+        }
+        
+        .date-group {
+            display: flex; 
+            flex-direction: column; 
+            align-items: center;
+            margin: 0;
+        }
+        
+        .digit-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.45);
+            border-radius: 25px;
+            padding: 8px 6px;
+            border: 2px solid var(--secondary-pink);
+            box-shadow: 0 4px 12px var(--shadow-light);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .digit-container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--shadow-medium);
+        }
+        
+        .digit-btn {
+            background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+            color: var(--white);
+            border: none; 
+            width: 24px; 
+            height: 24px; 
+            font-size: 0.9rem; 
+            cursor: pointer;
+            border-radius: 50%; 
+            margin: 3px 0; 
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 2px 6px var(--shadow-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .digit-btn:hover { 
+            background: linear-gradient(135deg, var(--dark-pink), var(--primary-pink));
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px var(--shadow-medium);
+        }
+        
+        .digit-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .digit-display {
+            background: var(--white);
+            border: 2px solid var(--primary-pink);
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif; 
+            border-radius: 8px; 
+            color: var(--primary-pink);
+            text-shadow: none;
+            font-weight: 700;
+            min-width: 38px;
+            height: 32px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+</style>
+</head>
+
+<body>
+
+<div id="lock-screen">
+    <div class="title-container">
+            <h1>Ingresa la fecha correcta...</h1>
+            <!-- La pista se ha movido debajo de la imagen -->
+        </div>
+    <!-- CANDADO QUE SI FUNCIONA -->
+ <img id="lock-image" src="https://dl.dropboxusercontent.com/scl/fi/f4n3udgmqe8fav15cll5h/lock1.png?rlkey=rc8hijxh0ahkumnf3iupmjlj4" alt="Heart Lock">
+        
+
+    <div class="password-container">
+
+        <div class="digit-container">
+            <button class="digit-btn" onclick="change('day',1)">▲</button>
+            <div id="day" class="digit-display">01</div>
+            <button class="digit-btn" onclick="change('day',-1)">▼</button>
+        </div>
+
+        <div class="digit-container">
+            <button class="digit-btn" onclick="change('month',1)">▲</button>
+            <div id="month" class="digit-display">01</div>
+            <button class="digit-btn" onclick="change('month',-1)">▼</button>
+        </div>
+
+        <div class="digit-container">
+            <button class="digit-btn" onclick="change('year',1)">▲</button>
+            <div id="year" class="digit-display">25</div>
+            <button class="digit-btn" onclick="change('year',-1)">▼</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+let pass = {day:1, month:1, year:25};
+
+// 👉 CAMBIA AQUÍ TU CONTRASEÑA
+const correct = {day:21, month:7, year:26};
+
+function change(type, val){
+    pass[type] += val;
+
+    if(type==="day"){
+        if(pass.day<1) pass.day=31;
+        if(pass.day>31) pass.day=1;
+    }
+    if(type==="month"){
+        if(pass.month<1) pass.month=12;
+        if(pass.month>12) pass.month=1;
+    }
+    if(type==="year"){
+        if(pass.year<0) pass.year=99;
+        if(pass.year>99) pass.year=0;
+    }
+
+    update();
+    check();
+}
+
+function update(){
+    document.getElementById("day").innerText = String(pass.day).padStart(2,"0");
+    document.getElementById("month").innerText = String(pass.month).padStart(2,"0");
+    document.getElementById("year").innerText = String(pass.year).padStart(2,"0");
+}
+
+function check(){
+    if(
+        pass.day === correct.day &&
+        pass.month === correct.month &&
+        pass.year === correct.year
+    ){
+        // 🔥 REDIRECCIÓN AL NUEVO ARCHIVO
+        window.location.href = "carta.html";
+    }
+}
+
+// iniciar valores
+update();
+</script>
+
+</body>
+</html>
